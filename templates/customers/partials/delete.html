@@ -1,0 +1,39 @@
+{% extends 'base.html' %}
+
+{% block page_title %}Delete Customer{% endblock %}
+
+{% block content %}
+
+<div class="max-w-md mx-auto text-center">
+  <div class="bg-zinc-900 border border-red-500/30 rounded-3xl p-12 mt-10">
+
+    <i class="fas fa-trash text-6xl text-red-500 mb-6"></i>
+
+    <h2 class="text-3xl font-semibold text-white mb-4">Remove this client ?</h2>
+    <p class="text-zinc-400 mb-8">
+      You are going to delete it permanently<br>
+      <strong class="text-white">{{ customer.first_name }} {{ customer.last_name }}</strong>
+    </p>
+
+    <div class="alert alert-warning mb-10">
+      <i class="fas fa-exclamation-triangle"></i>
+      This action is irreversible.
+    </div>
+
+    <form method="POST">
+      {% csrf_token %}
+      <div class="flex gap-4">
+        <input type="submit" value="Yes, Delete"
+               class="flex-1 btn bg-red-600 hover:bg-red-500 text-white py-4 rounded-2xl font-semibold">
+
+        <a href="{% url 'index' %}"
+           class="flex-1 btn border border-zinc-700 hover:border-white text-white py-4 rounded-2xl">
+          Cancel
+        </a>
+      </div>
+    </form>
+
+  </div>
+</div>
+
+{% endblock %}

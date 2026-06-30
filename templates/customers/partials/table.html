@@ -1,0 +1,90 @@
+{% load static %}
+
+{% if customers %}
+<div class="overflow-x-auto">
+  <table class="table w-full">
+    <thead>
+      <tr class="text-xs uppercase text-zinc-400 tracking-wider">
+        <th class="py-5 text-left pl-8">Customer</th>
+        <th class="py-5 text-left">Contact</th>
+        <th class="py-5 text-left">Address</th>
+        <th class="py-5 text-left">Date added</th>
+        <th class="py-5 text-center pr-8">Actions</th>
+      </tr>
+    </thead>
+    <tbody class="divide-y divide-zinc-800">
+      {% for customer in customers %}
+      <tr class="hover:bg-zinc-800/50 transition-colors">
+        <!-- Client -->
+        <td class="pl-8 py-5">
+          <div class="flex items-center gap-4">
+            <div class="avatar {% if not customer.image %}placeholder{% endif %}">
+              <div class="w-11 rounded-2xl {% if not customer.image %}bg-zinc-700 text-zinc-300{% endif %}">
+                {% if customer.image %}
+                  <img src="{{ customer.image.url }}" alt="{{ customer.first_name }}">
+                {% else %}
+                  <span class="text-xl font-bold">{{ customer.first_name|first|upper }}{{ customer.last_name|first|upper }}</span>
+                {% endif %}
+              </div>
+            </div>
+            <div>
+              <p class="font-semibold text-white">{{ customer.first_name }} {{ customer.last_name }}</p>
+              <p class="text-xs text-zinc-500">{{ customer.slug|default:"—" }}</p>
+            </div>
+          </div>
+        </td>
+
+        <!-- Contact -->
+        <td class="py-5">
+          <a href="mailto:{{ customer.email }}" class="block text-blue-400 hover:text-blue-300 text-sm">
+            {{ customer.email }}
+          </a>
+          {% if customer.phone_number %}
+            <p class="text-sm text-zinc-400 mt-1">{{ customer.phone_number }}</p>
+          {% endif %}
+        </td>
+
+        <!-- Adresse -->
+        <td class="py-5 text-sm text-zinc-400">
+          <p>{{ customer.address|truncatechars:50 }}</p>
+          <p class="text-xs">{{ customer.city }}, {{ customer.country }}</p>
+        </td>
+
+        <!-- Date -->
+        <td class="py-5 text-sm text-zinc-400">
+          {{ customer.created_at|date:'d M Y' }}<br>
+          <span class="text-xs">{{ customer.created_at|time:'H:i' }}</span>
+        </td>
+
+        <!-- Actions -->
+        <td class="py-5 text-center pr-8">
+          <div class="flex justify-center gap-4">
+            <a href="{% url 'read_customer' customer.pk %}" class="text-blue-400 hover:text-blue-300">
+              <i class="fas fa-eye text-xl"></i>
+            </a>
+            <a href="{% url 'update_customer' customer.pk %}" class="text-amber-400 hover:text-amber-300">
+              <i class="fas fa-edit text-xl"></i>
+            </a>
+            <a href="{% url 'delete_customer' customer.pk %}" class="text-red-400 hover:text-red-300">
+              <i class="fas fa-trash text-xl"></i>
+            </a>
+          </div>
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+
+{% else %}
+<div class="flex flex-col items-center justify-center py-20 text-center">
+  <div class="bg-zinc-900 rounded-3xl w-24 h-24 flex items-center justify-center mb-6">
+    <i class="fas fa-users text-5xl text-zinc-600"></i>
+  </div>
+  <h3 class="text-2xl font-semibold mb-2">No registered customers</h3>
+  <p class="text-zinc-400 max-w-xs mb-8">Add your first customer to start managing your database.</p>
+  <a href="{% url 'create_customer' %}" class="btn bg-blue-600 hover:bg-blue-500 text-white px-8 py-3">
+    <i class="fas fa-plus"></i> Add a Customer
+  </a>
+</div>
+{% endif %}

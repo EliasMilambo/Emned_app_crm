@@ -1,0 +1,85 @@
+{% extends 'base.html' %}
+
+{% block page_title %}Profile - {{ customer.first_name }} {{ customer.last_name }}{% endblock %}
+
+{% block content %}
+
+<div class="max-w-2xl mx-auto">
+
+  <div class="flex justify-between items-center mb-8">
+    <h1 class="text-3xl font-semibold text-white">Customer Profile</h1>
+    <a href="{% url 'index' %}" class="btn border border-zinc-700 hover:border-white">← Back to the list</a>
+  </div>
+
+  <div class="bg-zinc-900 border border-zinc-800 rounded-3xl p-10">
+
+    <!-- Avatar + Name -->
+    <div class="flex flex-col items-center text-center mb-10">
+      <div class="avatar mb-5">
+        <div class="w-32 rounded-3xl {% if not customer.image %}bg-zinc-700{% endif %}">
+          {% if customer.image %}
+            <img src="{{ customer.image.url }}" alt="{{ customer.first_name }}">
+          {% else %}
+            <span class="text-6xl font-bold text-zinc-400 flex items-center justify-center h-full">
+              {{ customer.first_name|first|upper }}{{ customer.last_name|first|upper }}
+            </span>
+          {% endif %}
+        </div>
+      </div>
+      <h2 class="text-3xl font-semibold">{{ customer.first_name }} {{ customer.last_name }}</h2>
+      <p class="text-zinc-400">{{ customer.slug|default:"—" }}</p>
+    </div>
+
+    <!-- Contact Info -->
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-10">
+      <div class="bg-zinc-950 rounded-2xl p-6">
+        <p class="text-xs uppercase tracking-widest text-zinc-400 mb-4">Contact</p>
+        <div class="space-y-4">
+          <div class="flex items-center gap-3">
+            <i class="fas fa-envelope text-blue-400"></i>
+            <a href="mailto:{{ customer.email }}" class="text-blue-400 hover:underline">{{ customer.email }}</a>
+          </div>
+          {% if customer.phone_number %}
+          <div class="flex items-center gap-3">
+            <i class="fas fa-phone text-blue-400"></i>
+            <span>{{ customer.phone_number }}</span>
+          </div>
+          {% endif %}
+        </div>
+      </div>
+
+      <div class="bg-zinc-950 rounded-2xl p-6">
+        <p class="text-xs uppercase tracking-widest text-zinc-400 mb-4">Address</p>
+        <p class="text-zinc-200">{{ customer.address }}</p>
+        <p class="text-sm text-zinc-400 mt-1">{{ customer.city }}, {{ customer.country }} {{ customer.zip_code }}</p>
+      </div>
+    </div>
+
+    <!-- Dates -->
+    <div class="grid grid-cols-2 gap-6">
+      <div class="bg-zinc-950 rounded-2xl p-6">
+        <p class="text-xs uppercase tracking-widest text-zinc-400 mb-2">Created on</p>
+        <p class="text-lg font-semibold">{{ customer.created_at|date:'d F Y' }}</p>
+        <p class="text-sm text-zinc-400">{{ customer.created_at|time:'H:i' }}</p>
+      </div>
+      <div class="bg-zinc-950 rounded-2xl p-6">
+        <p class="text-xs uppercase tracking-widest text-zinc-400 mb-2">Modified on</p>
+        <p class="text-lg font-semibold">{{ customer.updated_at|date:'d F Y' }}</p>
+        <p class="text-sm text-zinc-400">{{ customer.updated_at|time:'H:i' }}</p>
+      </div>
+    </div>
+
+    <!-- Actions -->
+    <div class="flex gap-4 mt-12">
+      <a href="{% url 'update_customer' customer.pk %}" class="flex-1 btn bg-amber-600 hover:bg-amber-500 text-white py-4 rounded-2xl">
+        <i class="fas fa-edit"></i> To modify
+      </a>
+      <a href="{% url 'index' %}" class="flex-1 btn border border-zinc-700 hover:border-white text-white py-4 rounded-2xl text-center">
+        Back
+      </a>
+    </div>
+
+  </div>
+</div>
+
+{% endblock %}

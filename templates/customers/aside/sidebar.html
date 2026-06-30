@@ -1,0 +1,57 @@
+<div class="drawer-side z-40">
+  <label for="drawer-toggle" class="drawer-overlay"></label>
+
+  <aside class="bg-zinc-900 min-h-screen w-72 border-r border-zinc-800 flex flex-col">
+
+    <!-- Logo -->
+    <div class="px-8 py-6 border-b border-zinc-800">
+      <div class="flex items-center gap-3">
+        <div class="w-9 h-9 bg-blue-600 rounded-2xl flex items-center justify-center text-white font-bold text-xl">EM</div>
+        <div>
+          <p class="text-2xl font-bold tracking-tight text-white">EMNED</p>
+          <p class="text-xs text-zinc-400 -mt-1">Customer Management</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Navigation -->
+    <div class="flex-1 px-4 py-6">
+      <ul class="menu menu-lg gap-2">
+        <li>
+          <a href="{% url 'index' %}" class="{% block nav_active_clients %}{% endblock %} flex items-center gap-3 text-zinc-300 hover:text-white">
+            <i class="fas fa-users w-5"></i>
+            <span>Clients</span>
+          </a>
+        </li>
+        <li>
+          <a href="{% url 'create_customer' %}" class="flex items-center gap-3 text-zinc-300 hover:text-white">
+            <i class="fas fa-user-plus w-5"></i>
+            <span>New customer</span>
+          </a>
+        </li>
+        <li>
+          <a href="#" class="flex items-center gap-3 text-zinc-300 hover:text-white">
+            <i class="fas fa-chart-bar w-5"></i>
+            <span>Statistics</span>
+          </a>
+        </li>
+      </ul>
+    </div>
+
+    <!-- Footer -->
+    <div class="p-6 border-t border-zinc-800">
+      <div class="flex items-center gap-3">
+        <div class="avatar placeholder">
+          <div class="bg-blue-600 text-white rounded-full w-9 h-9 flex items-center justify-center font-bold">
+            EM
+          </div>
+        </div>
+        <div class="text-sm">
+          <p class="font-semibold text-white"><a href="https://emned.com/about" target="_blank">Built with ❤ by Elias Milambo</a></p>
+          <p class="text-xs text-zinc-400">Python Backend &amp; DevOps Engineer</p>
+        </div>
+      </div>
+    </div>
+
+  </aside>
+</div>

@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="author" content="Elias Milambo">
+  <title>{% block title %}EMNED - Customer Management{% endblock %}</title>
+  
+  <!-- Tailwind + DaisyUI -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://cdn.jsdelivr.net/npm/daisyui@4.12.10/dist/full.min.css" rel="stylesheet">
+  
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+  
+  <script>
+    tailwind.config = {
+      content: [],
+      theme: {
+        extend: {
+          colors: {
+            primary: '#1e40af',
+            accent: '#22c55e',
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-zinc-950 text-zinc-100">
+
+  <div class="drawer lg:drawer-open">
+    <input id="drawer-toggle" type="checkbox" class="drawer-toggle">
+
+    <!-- Main Content -->
+    <div class="drawer-content flex flex-col min-h-screen">
+      
+      <!-- Top Navbar -->
+      {% include 'customers/aside/navbar.html' %}
+
+      <!-- Page Content -->
+      <main class="flex-1 p-6 lg:p-10 bg-zinc-950">
+        {% block content %}{% endblock %}
+      </main>
+    </div>
+
+    <!-- Sidebar -->
+    {% include 'customers/aside/sidebar.html' %}
+  </div>
+
+</body>
+</html>
