@@ -33,10 +33,10 @@ def create_customer(request):
         form = CustomerForm(request.POST, request.FILES)  # Important pour l'image
         if form.is_valid():
             form.save()
-            messages.success(request, '✅ Client ajouté avec succès !')
+            messages.success(request, '✅ Client successfully added!')
             return redirect('index')
         else:
-            messages.error(request, '❌ Erreur lors de la création')
+            messages.error(request, '❌ Error during creation')
     else:
         form = CustomerForm()
 
@@ -57,10 +57,10 @@ def update_customer(request, pk):
         form = CustomerForm(request.POST, request.FILES, instance=customer)
         if form.is_valid():
             form.save()
-            messages.success(request, '✅ Client modifié avec succès !')
+            messages.success(request, '✅ Client successfully updated !')
             return redirect('index')
         else:
-            messages.error(request, '❌ Erreur lors de la modification')
+            messages.error(request, '❌ Error while modifying !')
     else:
         form = CustomerForm(instance=customer)
 
@@ -76,7 +76,7 @@ def delete_customer(request, pk):
 
     if request.method == 'POST':
         customer.delete()
-        messages.success(request, '🗑️ Client supprimé avec succès !')
+        messages.success(request, '🗑️ Client successfully deleted !')
         return redirect('index')
 
     return render(request, 'customers/partials/delete.html', {'customer': customer})

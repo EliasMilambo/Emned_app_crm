@@ -69,8 +69,12 @@
       <div class="relative w-80">
         <i class="fas fa-search absolute left-4 top-3 text-zinc-400"></i>
         <input type="text"
+               name="search"
                id="search-input"
                placeholder="Search for a customer..."
+               hx-get="{% url 'search_customer' %}"
+               hx-trigger="keyup delay:500ms"
+               hx-target="#customer_list"
                class="w-full bg-zinc-800 border border-zinc-700 rounded-2xl pl-11 py-3 text-sm focus:outline-none focus:border-blue-500">
       </div>
     </div>
